@@ -1,12 +1,12 @@
 /* Imports */
-@import url('https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Rock+Salt&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bree+Serif&display=swap');
 
 /* CSS Variables */
 
 :root {
-    --primary-font: "Fjalla One", sans-serif;
-    --secondary-font: "Rock Salt", cursive;
+    --primary-font: "Bree Serif", serif;
+    --secondary-font: "Bree Serif", serif;
     --primary-color: #6D4FD0;
     --secondary-color: #F2F0EF;
     --button-hover: #6D5FD0;
@@ -54,10 +54,12 @@ h3 {
 .navbar-toggler {
     color: var(--secondary-color);
 }
+
 /* Overrides Boostrap css on nav bar text */
 .navbar-nav .nav-link {
     color: var(--secondary-color);
 }
+
 /* Overrides Boostrap css on nav bar text and underlines the active link */
 .navbar-nav .nav-link.active {
     color: var(--secondary-color);
@@ -82,17 +84,17 @@ h3 {
     margin-top: 30px;
 }
 
-.intro > h3 {
+.intro>h3 {
     font-size: large;
 }
 
 .imgLogo {
-    width: 50%;
+    width: 25vh;
 }
 
 /* Modifies loading spinner to be larger than bootstrap default */
 #header .spinner-border {
-    --bs-spinner-width:20rem;
+    --bs-spinner-width: 20rem;
     --bs-spinner-height: 20rem;
     --bs-spinner-border-width: .75em;
 }
@@ -104,19 +106,20 @@ h3 {
     min-height: 50px;
 }
 
-#btnRegion, #btnCurrency {
+#btnRegion,
+#btnCurrency {
     display: none;
 }
 
 /* Feedback section */
 #feedback {
-    min-height: 15vh;
+    min-height: 5vh;
     margin: 50px 50px;
 }
 
 .world {
-    height: 20vw;
-    width: 20vw;
+    height: 18vh;
+    width: 18vh;
     border-radius: 50%;
 
     background-image: url("../images/The_World_map.png");
@@ -125,14 +128,14 @@ h3 {
     background-size: 225%;
 
     background-color: var(--primary-color);
-    border: 3px solid #000000;
+    border: 2px solid #000000;
 
     font-size: 1.5rem;
     color: var(--secondary-color);
 }
 
 .world:hover {
-    box-shadow:0 8px 16px 0 rgba(0,0,0,0.6);
+    box-shadow: 0 8px 16px 0 rgba(0, 0, 0, 0.6);
 }
 
 .world:active {
@@ -144,10 +147,10 @@ h3 {
 }
 
 #txtGuess {
-    width: 100%;
+    width: 25vw;
 }
 
-#reaction > img {
+#reaction>img {
     height: 20vh;
 }
 
@@ -173,7 +176,7 @@ h3 {
     text-decoration: none;
 }
 
-.footer a > p {
+.footer a>p {
     color: var(--secondary-color);
     text-decoration: none;
     text-transform: uppercase;
@@ -209,9 +212,12 @@ h3 {
     border-color: #000000;
 }
 
+/* Responsive styles */
+
+
 /* Small devices (phones, below 576px) */
 @media screen and (max-width: 576px) {
-    .footer a > p {
+    .footer a>p {
         display: none;
     }
 
@@ -227,17 +233,29 @@ h3 {
     #userInput {
         margin: 20px 40px;
     }
+
+    .header-title {
+        display: none;
+    }
+}
+
+@media screen and (min-width: 576px) {
+    .nav-title {
+        display: none;
+    }
 }
 
 /* Medium devices (tablets, below 768px) */
 @media screen and (max-width: 767px) {
+
     /* Header title */
-    #header h1, h3 {
+    #header>h1,
+    h3 {
         display: none;
     }
 
     #loadingStart {
-    margin-top: 20px;
+        margin-top: 20px;
     }
 
     #userInput label {
@@ -245,8 +263,8 @@ h3 {
     }
 
     .world {
-    height: 30vw;
-    width: 30vw;
+        height: 18vh;
+        width: 18vh;
     }
 
     .btn {
@@ -255,9 +273,8 @@ h3 {
 }
 
 /* Medium devices (tablets, 768px and up) */
-@media screen and (min-width: 768px) {
+@media screen and (max-width: 768px) {
+
     /* Nav bar title */
-    .navTitle {
-        display: none;
-    }
+
 }

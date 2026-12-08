@@ -1,151 +1,123 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="guess-country-game, europe, random-country, guess, game">
-    <title>GTC | Homepage</title>
 
-    <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" sizes="64x64" href="assets/images/favicon.ico">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="guess-country-game, europe, random-country, guess, game">
+  <title>GTC | Homepage</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" sizes="64x64" href="assets/images/favicon.ico">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body class="d-flex flex-column min-vh-100">
+  <header id="header">
     <!-- navigation bar -->
-    <nav id="navbar" class="navbar navbar-expand-lg">
-        <div class="container">
-          <a class="navbar-brand" href="index.html" aria-label="Homepage shortcut">
-            <img src="assets/images/GTC-logo-two.png" alt="GTC logo" class="logo">
-          </a>
-          <h1 class="navTitle">Guess The Country</h1>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="fa-solid fa-gamepad fa-lg"></span>
-            </button>
-            <div class="collapse navbar-collapse text-lg-end" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="game.html">Game</a>
-                    </li>
-                </ul>
-            </div>
+    <nav id="navbar" class="navbar navbar-expand-lg" aria-label="navigation bar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html" aria-label="Homepage shortcut">
+          <img src="assets/images/GTC-logo-two.png" alt="GTC logo" class="logo">
+        </a>
+        <h1 class="nav-title">Guess The Country</h1>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa-solid fa-gamepad fa-lg"></span>
+        </button>
+        <div class="collapse navbar-collapse text-lg-end" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html" aria-label="homepage button">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="how_to_play.html" aria-label="how to play button">How To Play</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="game.html" aria-label="game page button">Game</a>
+            </li>
+          </ul>
         </div>
+      </div>
     </nav>
-    <header id="header">
-        <div class="container text-center intro">
-          <div class="row">
-            <div class="col-12 col-sm12 col-lg-12">
-              <h2>Guess The Country</h2>
-              <h3 class="mt-3">Europe Edition</h3>
-            </div>
-          </div>
-          <div class="row mt-4">
-            <div class="col-12 col-sm12 col-lg-12">
-              <p>
-                Welcome to 'Guess The Country' where to win, you have to enter the correct country genereated. This game is currently only deployed to randomise country in Europe.
-              </p>
-            </div>
-          </div>
-          <div class="row mt-4">
-            <div class="col-12">
-              <img src="assets/images/GTC-logo-two.png" alt="GTC Logo" class="imgLogo" id="imgLogo">
-            </div>
-          </div>
-        </div>
-    </header>
-    <!-- Main element to hold all key sections of the webpage -->
-    <main>
-      <!-- How to play section -->
-      <div class="container text-sm-center text-lg-start">
-        <div class="row mt-4">
-          <div class="col-12">
-            <h3>How to Play <i class="fa-solid fa-list"></i></h3>
-          </div>
-        </div>
-        <div class="row mt-4">
-          <div class="col-12">
-            <p>To play the game please head to the 'Game' webpage <a href="game.html" class="link">here</a> where you can
-              then
-              click the 'Start Game' button which will generate a random country for you to guess.</p>
-            <h4>Gameplay</h4>
-            <p>During gameplay each guess enetered will add to a guess counter if incorrect. At a certain number of guesses
-              you will
-              unlock the following:</p>
-          </div>
-        </div>
-        <div class="row text-sm-start ms-lg-4">
-          <div class="col-12">
-            <ol>
-              <li><strong>10 guesses</strong> - Reveals the region i.e Europe, Asia, Africa</li>
-              <li><strong>15 Guesses</strong> - Reveals the currency i.e EUR, CZK, RUB</li>
-              <li><strong>20 Guesses</strong> - First letter of the country is revealed</li>
-              <li><strong>Longitude & Latitude</strong> - This feature will tell you the difference between your guess and
-                the answer. For example if your guess 'Albania', and the answer is 'Andorra' the indicators will display
-                'Longitude - "1.75"' & 'Latitude - "-1.5"'</li>
-            </ol>
-          </div>
+    <div class="container text-center intro">
+      <div class="row">
+        <div class="col-12 col-sm12 col-lg-12">
+          <h2 class="header-title"><strong>Guess The Country</strong></h2>
         </div>
       </div>
-      <!-- About section -->
-      <div class="container text-sm-center text-lg-start mb-4">
-        <div class="row mt-4">
-          <div class="col-12">
-            <h3>About <i class="fa-solid fa-book"></i></h3>
-          </div>
+      <div class="row mt-4">
+        <div class="col-12">
+          <p>
+            Welcome to <br>
+            <strong>'Guess The Country'</strong><br>
+            the country guessing game.
+          </p>
         </div>
-        <div class="row mt-4">
-          <div class="col-12">
-            <p>
-              This game uses the 'Rest Countries' API to request a dataset of countries with additional information such as
-              currency, region, common name, and much more. I extract the information needed from the object requested, and
-              use it for this game to work. There are some features I would like to implement in the future such as a post
-              statistics, daily tracking, distance from current guess unable to create something like this
-            </p>
-          </div>
+        <div class="col-12">
+          <img src="assets/images/GTC-logo-two.png" alt="GTC Logo" class="imgLogo" id="imgLogo">
         </div>
       </div>
-    </main>
-    <!-- Footer -->
-    <!-- mt-auto added to push footer to the bottom of the page-->
-    <footer id="about" class="mt-auto">
-      <div class="conatiner text-center footer">
-        <div class="row align-items-center">
-          <div class="col-md-12 col-lg-3 text-sm-center text-md-center text-lg-start">
-            <p>NMZBOF &copy;</p>
-          </div>
-          <div class="col-4 col-md-4 col-lg-3 socials">
-              <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook Social Media Page (Opens in new tab)">
-                <i class="fa-brands fa-facebook"></i>
-                <p>Facebook</p>
-              </a>
-          </div>
-          <div class="col-4 col-md-4 col-lg-3 socials">
-            <a href="https://www.x.com" target="_blank" rel="noopener" aria-label="Facebook Social Media Page (Opens in new tab)">
-              <i class="fa-brands fa-x-twitter"></i>
-              <p>X</p>
-            </a>
-          </div>
-          <div class="col-4 col-md-4 col-lg-3 socials">
-            <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Facebook Social Media Page (Opens in new tab)">
-              <i class="fa-brands fa-instagram"></i>
-              <p>Instagram</p>
-            </a>
-          </div>
+      <div class="row mt-4">
+      </div>
+    </div>
+  </header>
+  <!-- Main element to hold all key sections of the webpage -->
+  <main>
+    <div class="row text-center">
+      <div class="col-12">
+        <p>Before you start, please use the button below to learn how to play.</p>
+        <a class="btn btn-primary" aria-label="How to play button" href="how_to_play.html">
+          How To Play
+        </a>
+      </div>
+    </div>
+  </main>
+  <!-- Footer -->
+  <!-- mt-auto added to push footer to the bottom of the page-->
+  <footer id="about" class="mt-auto">
+    <div class="conatiner text-center footer">
+      <div class="row align-items-center">
+        <div class="col-md-12 col-lg-3 text-sm-center text-md-center text-lg-start">
+          <p>NMZBOF &copy;</p>
+        </div>
+        <div class="col-4 col-md-4 col-lg-3 socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener"
+            aria-label="Facebook Social Media Page (Opens in new tab)">
+            <i class="fa-brands fa-facebook"></i>
+            <p>Facebook</p>
+          </a>
+        </div>
+        <div class="col-4 col-md-4 col-lg-3 socials">
+          <a href="https://www.x.com" target="_blank" rel="noopener"
+            aria-label="X Social Media Page (Opens in new tab)">
+            <i class="fa-brands fa-x-twitter"></i>
+            <p>X</p>
+          </a>
+        </div>
+        <div class="col-4 col-md-4 col-lg-3 socials">
+          <a href="https://www.instagram.com" target="_blank" rel="noopener"
+            aria-label="Instagram Social Media Page (Opens in new tab)">
+            <i class="fa-brands fa-instagram"></i>
+            <p>Instagram</p>
+          </a>
         </div>
       </div>
-    </footer>
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <!-- Fontawesome kit -->
-    <script src="https://kit.fontawesome.com/68e4433a11.js" crossorigin="anonymous"></script>
-    <!-- Scripts -->
-    <script src="jquery-4.0.0.js"></script>
-    <script src="assets/scripts/script.js"></script>
+    </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <!-- Fontawesome kit -->
+  <script src="https://kit.fontawesome.com/68e4433a11.js" crossorigin="anonymous"></script>
+  <!-- Scripts -->
+  <script src="jquery-4.0.0.js"></script>
+  <script src="assets/scripts/script.js"></script>
 </body>
+
 </html>

@@ -1,179 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="guess-country-game, europe, random-country, guess, game">
-    <title>GTC | Game</title>
 
-    <!-- Favicon -->
-    <link rel="shortcut icon" type="image/x-icon" sizes="64x64" href="assets/images/favicon.ico">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <!-- CSS -->
-    <link rel="stylesheet" href="assets/css/style.css">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="guess-country-game, europe, random-country, guess, game">
+  <title>GTC | Game</title>
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" type="image/x-icon" sizes="64x64" href="assets/images/favicon.ico">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <!-- CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
+
 <body class="d-flex flex-column min-vh-100">
+  <header id="header">
     <!-- navigation bar -->
     <nav id="navbar" class="navbar navbar-expand-lg">
-        <div class="container">
-          <a class="navbar-brand" href="index.html" aria-label="Homepage shortcut">
-            <img src="assets/images/GTC-logo-two.png" alt="GTC logo" class="logo">
-          </a>
-          <h1 class="navTitle">Guess The Country</h1>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
-                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="fa-solid fa-gamepad fa-lg"></span>
-            </button>
-            <div class="collapse navbar-collapse text-end" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a class="nav-link" aria-current="page" href="index.html">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link active" href="game.html">Game</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
-    <header id="header">
       <div class="container">
-        <div class="row text-center mt-4">
-          <div class="col-12">
-            <h2>Guess The Country</h2>
-            <h3 class="mt-3">Europe Edition</h3>
+        <a class="navbar-brand" href="index.html" aria-label="Homepage shortcut">
+          <img src="assets/images/GTC-logo-two.png" alt="GTC logo" class="logo">
+        </a>
+        <h1 class="nav-title">Guess The Country</h1>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+          aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="fa-solid fa-gamepad fa-lg"></span>
+        </button>
+        <div class="collapse navbar-collapse text-lg-end" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="how_to_play.html">How To Play</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="game.html">Game</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+    <!-- Loding spinner -->
+    <div class="container text-center">
+      <div id="loading" class="spinner-border" role="status">
+        <span class="visually-hidden">Loading...</span>
+      </div>
+    </div>
+  </header>
+  <!-- Game elements -->
+  <main style="display: none;">
+    <!-- Indicators section -->
+    <div id="indicators">
+      <div class="container indicators">
+        <div class="row text-center mt-5">
+          <div class="col-6 col-lg-3">
+            <h2>Region</h2>
+            <p id="txtRegion">-</p>
+            <button id="btnRegion" type="button" class="btn btn-primary">Reveal</button>
+          </div>
+          <div class="col-6 col-lg-3">
+            <h2>Longitude</h2>
+            <p id="txtLongitude">-</p>
+            <p id="txtLongitudeDirection">-</p>
+          </div>
+          <div class="col-6 col-lg-3">
+            <h2>Latitude</h2>
+            <p id="txtLatitude">-</p>
+            <p id="txtLatitudeDirection">-</p>
+          </div>
+          <div class="col-6 col-lg-3">
+            <h2>Currency</h2>
+            <p id="txtCurrency">-</p>
+            <button id="btnCurrency" type="button" class="btn btn-primary">Reveal</button>
           </div>
         </div>
       </div>
-      <!-- Loding spinner -->
+    </div>
+    <!-- Feedback section -->
+    <div id="feedback">
       <div class="container text-center">
-        <div id="loading" class="spinner-border" role="status">
-          <span class="visually-hidden">Loading...</span>
+        <div class="row mt-4">
+          <div class="col-12">
+            <button id="btnStart" type="button" class="world">Start Game</button>
+            <button id="btnRestart" type="button" class="world" style="display: none;">Restart Game</button>
+          </div>
         </div>
-      </div>
-    </header>
-    <!-- Game elements -->
-    <main style="display: none;">
-      <!-- Indicators section -->
-      <div id="indicators">
-        <div class="container indicators">
-          <div class="row text-center mt-5">
-            <div class="col-6 col-lg-3">
-              <h2>Region</h2>
-              <p id="txtRegion">-</p>
-              <button id="btnRegion" type="button" class="btn btn-primary">Reveal</button>
-            </div>
-            <div class="col-6 col-lg-3">
-              <h2>Currency</h2>
-              <p id="txtCurrency">-</p>
-              <button id="btnCurrency" type="button" class="btn btn-primary">Reveal</button>
-            </div>
-            <div class="col-6 col-lg-3">
-              <h2>Longitude</h2>
-              <p id="txtLongitude">-</p>
-            </div>
-            <div class="col-6 col-lg-3">
-              <h2>Latitude</h2>
-              <p id="txtLatitude">-</p>
-            </div>
+        <div class="row mt-4">
+          <div id="reaction" class="text-center">
+            <img src="assets/images/reaction-go.png" alt="Go sign" id="reactionGo">
+            <img src="assets/images/correct-tick.png" alt="Tick" id="reactionTick">
+            <img src="assets/images/incorrect-cross.png" alt="Incorrect sign" id="reactionWrong">
+            <img src="assets/images/unlock.png" alt="padlock" id="reactionUnlock">
           </div>
         </div>
       </div>
-      <!-- Feedback section -->
-      <div id="feedback">
-        <div class="container text-center">
-          <div class="row mt-4">
-            <div class="col-12">
-              <button id="btnStart" type="button" class="world">Start Game</button>
-              <button id="btnRestart" type="button" class="world" style="display: none;">Restart Game</button>
-            </div>
-          </div>
-          <div class="row mt-4">
-            <div id="reaction" class="text-center">
-              <img src="assets/images/reaction-go.png" alt="Go sign" id="reactionGo">
-              <img src="assets/images/correct-tick.png" alt="Tick" id="reactionTick">
-              <img src="assets/images/incorrect-cross.png" alt="Incorrect sign" id="reactionWrong">
-              <img src="assets/images/unlock.png" alt="padlock" id="reactionUnlock">
+    </div>
+    <!-- User input section -->
+    <div id="userInput">
+      <div class="container">
+        <div class="row mt-4 text-start">
+          <!-- Loading spinner -->
+          <div class="col-6 text-end">
+            <div id="loadingStart" class="spinner-border" role="status">
+              <span class="visually-hidden">Loading...</span>
             </div>
           </div>
         </div>
-      </div>
-      <!-- User input section -->
-      <div id="userInput">
-        <div class="container">
-          <div class="row mt-4 text-start">
-            <div class="col-6">
-              <label for="txtGuess">Guess</label>
-            </div>
-            <!-- Loading spinner -->
-            <div class="col-6 text-end">
-              <div id="loadingStart" class="spinner-border" role="status">
-                <span class="visually-hidden">Loading...</span>
-              </div>
-            </div>
+        <div class="row justify-content-center text-center">
+          <div class="col-4">
+            <input type="text" id="txtGuess" name="txtGuess" placeholder="Input here..." aria-label="Guess input box"
+              disabled>
           </div>
-          <div class="row">
-            <div class="col-12">
-              <input type="text" id="txtGuess" name="txtGuess" placeholder="Input here..." disabled>
-            </div>
+          <div class="col-2">
+            <p id="guessCount" aria-label="guess count">Guess Count: -</p>
           </div>
-          <div class="row mt-4">
-            <div class="col-4">
-              <button id="btnSubmit" type="button" class="btn btn-primary" disabled>Submit</button>
-            </div>
-            <div class="col-4">
-              <button id="btnNew" type="button" class="btn btn-primary" disabled>New Guess</button>
-            </div>
-            <div class="col-4 text-center">
-              <p id="guessCount">Guesses: -</p>
-            </div>
+        </div>
+        <div class="row mt-4 justify-content-center text-center">
+          <div class="col-4">
+            <button id="btnSubmit" type="button" class="btn btn-primary" aria-label="submit button"
+              disabled>Submit</button>
+          </div>
+          <div class="col-4">
+            <button id="btnNew" type="button" class="btn btn-primary" aria-label="new game button" disabled>New
+              Game</button>
           </div>
         </div>
       </div>
-    </main>
-    <!-- Footer -->
-    <!-- mt-auto added to push footer to the bottom of the page-->
-    <footer id="about" class="mt-auto">
-      <div class="conatiner text-center footer">
-        <div class="row align-items-center">
-          <div class="col-md-12 col-lg-3 text-sm-center text-md-center text-lg-start">
-            <p>NMZBOF &copy;</p>
-          </div>
-          <div class="col-4 col-md-4 col-lg-3 socials">
-              <a href="https://www.facebook.com" target="_blank" rel="noopener" aria-label="Facebook Social Media Page (Opens in new tab)">
-                <i class="fa-brands fa-facebook"></i>
-                <p>Facebook</p>
-              </a>
-          </div>
-          <div class="col-4 col-md-4 col-lg-3 socials">
-            <a href="https://www.x.com" target="_blank" rel="noopener" aria-label="Facebook Social Media Page (Opens in new tab)">
-              <i class="fa-brands fa-x-twitter"></i>
-              <p>X</p>
-            </a>
-          </div>
-          <div class="col-4 col-md-4 col-lg-3 socials">
-            <a href="https://www.instagram.com" target="_blank" rel="noopener" aria-label="Facebook Social Media Page (Opens in new tab)">
-              <i class="fa-brands fa-instagram"></i>
-              <p>Instagram</p>
-            </a>
-          </div>
+    </div>
+  </main>
+  <!-- Footer -->
+  <!-- mt-auto added to push footer to the bottom of the page-->
+  <footer id="about" class="mt-auto">
+    <div class="conatiner text-center footer">
+      <div class="row align-items-center">
+        <div class="col-md-12 col-lg-3 text-sm-center text-md-center text-lg-start">
+          <p>NMZBOF &copy;</p>
+        </div>
+        <div class="col-4 col-md-4 col-lg-3 socials">
+          <a href="https://www.facebook.com" target="_blank" rel="noopener"
+            aria-label="Facebook Social Media Page (Opens in new tab)">
+            <i class="fa-brands fa-facebook"></i>
+            <p>Facebook</p>
+          </a>
+        </div>
+        <div class="col-4 col-md-4 col-lg-3 socials">
+          <a href="https://www.x.com" target="_blank" rel="noopener"
+            aria-label="X Social Media Page (Opens in new tab)">
+            <i class="fa-brands fa-x-twitter"></i>
+            <p>X</p>
+          </a>
+        </div>
+        <div class="col-4 col-md-4 col-lg-3 socials">
+          <a href="https://www.instagram.com" target="_blank" rel="noopener"
+            aria-label="Instagram Social Media Page (Opens in new tab)">
+            <i class="fa-brands fa-instagram"></i>
+            <p>Instagram</p>
+          </a>
         </div>
       </div>
-    </footer>
-    <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
-    <!-- Fontawesome kit -->
-    <script src="https://kit.fontawesome.com/68e4433a11.js" crossorigin="anonymous"></script>
-    <!-- Scripts -->
-    <script src="jquery-4.0.0.js"></script>
-    <script src="assets/scripts/script.js"></script>
-    <!-- Page loading animations -->
-    <script>
-      $(function() {
-        $("#loading").fadeOut(750);
-        $("main").slideDown(1500);
-      });
-    </script>
+    </div>
+  </footer>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <!-- Fontawesome kit -->
+  <script src="https://kit.fontawesome.com/68e4433a11.js" crossorigin="anonymous"></script>
+  <!-- Scripts -->
+  <script src="jquery-4.0.0.js"></script>
+  <script src="assets/scripts/script.js"></script>
+  <!-- Page loading animations -->
+  <script>
+    $(function () {
+      $("#loading").fadeOut(750);
+      $("main").slideDown(1500);
+    });
+  </script>
 </body>
+
 </html>
