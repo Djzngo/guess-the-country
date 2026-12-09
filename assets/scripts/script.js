@@ -53,6 +53,8 @@ $("#btnRestart").on("click", function () {
   $("#txtCurrency").text("-");
   $("#txtLatitude").text("-");
   $("#txtLongitude").text("-");
+  $("#txtLatitudeDirection").text("-");
+  $("#txtLongitudeDirection").text("-");
   // Hides help buttons
   $("#btnRegion").slideUp("slow");
   $("#btnCurrency").slideUp("slow");
@@ -67,49 +69,65 @@ $("#btnSubmit").on("click", function () {
   let guess = $("#txtGuess").val().toUpperCase();
   let answer = answers.country.toUpperCase();
 
-  compareGuess();
+  // Used to check if txtGuess has integer value within it.
+  const regex = /^[A-Za-z ]+$/;
 
-  // Checks users guess against answer
-  if (guess === answer) {
-    alert(`That's correct! Well done! \nAnswer: ${answers.country}`);
-
-    $("#txtRegion").text(answers.region);
-    $("#txtCurrency").text(answers.currency);
-    $("#txtLatitude").text(answers.latitude);
-    $("#txtLongitude").text(answers.longitude);
-
-    // Slowly fades in tick to show correct answer guessed
-    $("#reactionTick").fadeIn("slow", function () {
-      $("#reactionTick").fadeOut("slow");
-    });
-
-    // Disables input field and submit button, and reveals restart button
-    $("#btnRestart").slideDown("slow").attr("style", "display: inline-block");
-    $("#btnSubmit, #txtGuess, #btnNew").prop("disabled", true);
-  } else {
-    game.guesses += 1;
-    $("#guessCount").text("Guesses: " + game.guesses);
-
-    // Slowly fades in cross to show user incorrect answer
-    $("#reactionWrong").fadeIn("slow", function () {
-      $("#reactionWrong").fadeOut("fast");
-    });
+  // checks for empty input in text field
+  if (guess === "") {
+    alert("Empty input.");
+  } else if (regex.test(guess) == false) {
+    alert("Integer value has been entered.");
   }
+  //   Test to see if the country entered exist in the game.country array
+  else if (game.country.includes(guess.toUpperCase())) {
+    compareGuess();
 
-  if (game.guesses === 10) {
-    $("#btnRegion").slideDown("slow").attr("style", "display: inline-block");
+    // Checks users guess against answer
+    if (guess === answer) {
+      alert(`That's correct! Well done! \nAnswer: ${answers.country}`);
 
-    // Slowly fades in padlock to show user has unlocked hint feature.
-    $("#reactionUnlock").fadeIn("slow", function () {
-      $("#reactionUnlock").fadeOut("slow");
-    });
-  } else if (game.guesses === 15) {
-    $("#btnCurrency").slideDown("slow").attr("style", "display: inline-block");
+      $("#txtRegion").text(answers.region);
+      $("#txtCurrency").text(answers.currency);
+      $("#txtLatitude").text(answers.latitude);
+      $("#txtLongitude").text(answers.longitude);
 
-    // Slowly fades in padlock to show user has unlocked hint feature.
-    $("#reactionUnlock").fadeIn("slow", function () {
-      $("#reactionUnlock").fadeOut("slow");
-    });
+      // Slowly fades in tick to show correct answer guessed
+      $("#reactionTick").fadeIn("slow", function () {
+        $("#reactionTick").fadeOut("slow");
+      });
+
+      // Disables input field and submit button, and reveals restart button
+      $("#btnRestart").slideDown("slow").attr("style", "display: inline-block");
+      $("#btnSubmit, #txtGuess, #btnNew").prop("disabled", true);
+    } else {
+      game.guesses += 1;
+      $("#guessCount").text("Guesses: " + game.guesses);
+
+      // Slowly fades in cross to show user incorrect answer
+      $("#reactionWrong").fadeIn("slow", function () {
+        $("#reactionWrong").fadeOut("fast");
+      });
+    }
+
+    if (game.guesses === 10) {
+      $("#btnRegion").slideDown("slow").attr("style", "display: inline-block");
+
+      // Slowly fades in padlock to show user has unlocked hint feature.
+      $("#reactionUnlock").fadeIn("slow", function () {
+        $("#reactionUnlock").fadeOut("slow");
+      });
+    } else if (game.guesses === 15) {
+      $("#btnCurrency")
+        .slideDown("slow")
+        .attr("style", "display: inline-block");
+
+      // Slowly fades in padlock to show user has unlocked hint feature.
+      $("#reactionUnlock").fadeIn("slow", function () {
+        $("#reactionUnlock").fadeOut("slow");
+      });
+    }
+  } else {
+    alert("Country is not listed");
   }
 });
 
@@ -147,7 +165,7 @@ async function getRequest() {
     $("#btnStart")
       .prop("disabled", true)
       .hide("fast", function () {
-        $("#btnNew, #btnSubmit, #txtGuess").prop("disabled", false);
+        $("#btnSubmit, #txtGuess").prop("disabled", false);
       });
     $("#loadingStart").hide("fast");
   } else {
@@ -189,7 +207,8 @@ function generateCountry(data) {
   let latitude = game.latitude;
 
   for (let i = 0; i <= 53; i++) {
-    countries.push(array.data.objects[i].names.common);
+    //   convert all countries to uppercase for easy validation
+    countries.push(array.data.objects[i].names.common.toUpperCase());
     region.push(array.data.objects[i].region);
     longitude.push(array.data.objects[i].coordinates.lng);
     latitude.push(array.data.objects[i].coordinates.lat);
@@ -224,7 +243,7 @@ function compareGuess() {
   lngLatDiff();
 }
 
-// Calculates the difference between the guessed country and the answer, and displays it in the HTML.
+// Calculates the difference between the guessed country and the answer, and displays it in the DOM.
 function lngLatDiff() {
   let a = comparison.longitude - answers.longitude;
   let b = comparison.latitude - answers.latitude;

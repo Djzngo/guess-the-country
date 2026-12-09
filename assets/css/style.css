@@ -111,6 +111,11 @@ h3 {
     display: none;
 }
 
+#txtLatitudeDirection,
+#txtLongitudeDirection {
+    color: red;
+}
+
 /* Feedback section */
 #feedback {
     min-height: 5vh;
@@ -151,7 +156,7 @@ h3 {
 }
 
 #reaction>img {
-    height: 20vh;
+    height: 10vh;
 }
 
 /* User input section */
