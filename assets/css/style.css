@@ -27,7 +27,7 @@ ol li {
 }
 
 body p {
-    font-size: 1.25em;
+    font-size: 1rem;
 }
 
 h1,
@@ -36,8 +36,17 @@ h3 {
     font-family: var(--secondary-font);
 }
 
+h2 {
+    font-size: 1.3rem;
+}
+
 h3 {
     font-size: 1.2rem;
+}
+
+h4 {
+    font-size: 1rem;
+    text-decoration: underline;
 }
 
 /* Navbar Styles */

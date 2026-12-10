@@ -70,13 +70,17 @@ The game with only being using Europe as its region. This is because the API I a
 
 ### Structure
 
-Site is built up with 2 pages, index.html, and game.html.
+Site is built up with 3 pages, index.html, how_to_play.hmtl, and game.html.
 
 #### Site Map
 
 ##### Home
 
 The home page of the website shows the logo of the website, has a small introduction to what the website is, and also a small guide on how the game is played along with the features unlocked during gameplay.
+
+##### How to Play
+
+This page contains a short description of what each features does in the game. It also has a button which leads to the game play once player is done reading the instructions on screen.
 
 ##### Game
 
@@ -111,12 +115,11 @@ The reason behind the colour choice is just simply my favourite colour is purple
 
 ##### Fonts
 
-Two fonts have been used for creating this website, one for titles, and the other for main body text of web page.
+I have decided to go with one text for the whole website, it is a serif style called 'Bree Serif'. I decided to use this font as it looks very clear on the page, making it readable for a wide range of users.
 
 | Font | Source |
 | --- | --- |
-| Fjalla One | [Link](https://fonts.google.com/specimen/Fjalla+One) |
-| Rock Salt | [Link](https://fonts.google.com/specimen/Rock+Salt) |
+| Bree Serif | [Link](https://fonts.google.com/specimen/Bree+Serif) |
 
 ---
 
@@ -151,6 +154,7 @@ Navigation menu which allows user to navigate easily to each page of the website
 | [Visual Studio Code](https://code.visualstudio.com/) | IDE |
 | [W3C Nu HTML Checker](https://validator.w3.org/) | Validating HTML |
 | [W3C Jigsaw CSS Validator](https://jigsaw.w3.org/css-validator/) | Validating CSS |
+|[JS Validator](https://codeshack.io/js-validator/)| Validating JS |
 | [Photopea](https://www.photopea.com/) | Creating any graphics on the website, including my wireframes for my website
 
 ---
@@ -159,12 +163,19 @@ Navigation menu which allows user to navigate easily to each page of the website
 
 ### Validator Results
 
-| Page | HTML (W3C) |
+| Page | Link |
 | --- | --- |
-| index.html | [Click me](assets/readme/index-validator.png) |
-| game.html | [Click me](assets/readme/game-validator.png) |
+| index.html | [HTML Validation](assets/readme/index-validator.png) |
+| how-to-play.html |[HTML Validation](assets/readme/how-to-play-validator.png)|
+| game.html | [HTML Validation](assets/readme/game-validator.png) |
+| script.js | [JS Validation](assets/readme/JS-validation.png) |
+| style.css | [CSS Validation](assets/readme/css-validator.png) |
 
-[CSS Validation](assets/readme/css-validator.png)
+### Accessability Consideration
+
+This is one of the fundamentals when is come to UX design in web applications. This has be considered through the design of my website with alt text being applied to all images, aria-labels being applied to elements such as buttons to describe what is it they do.
+
+[Example Image](assets/readme/accessability-examples.png)
 
 ### Manual Testing
 
@@ -179,6 +190,9 @@ Navigation menu which allows user to navigate easily to each page of the website
 | Start game button | Click to start game | When pressed spinners should display as loading, and start game button should display: none | As expected | Pass
 | Input field | Enter key for submit | User should be able to submit by pressing enter | As expected | Pass
 Restart game button | Click button to restart game | This should select a new random country from the list generated, reset count. | As expected | Pass
+| Empty text submit | submitting null value in txtGuess | Return alert box informing user empty value has been entered | As expected | Pass |
+| Integer text submit | submitting integer value in txtGuess | Return alert box informing user integer value has been entered | As expected | Pass |
+| country outside region text submit | submitting a country outside of europe in txtGuess | Return alert box informing user the country is not listed | As expected | Pass |
 
 ### Responsive Testing
 
@@ -202,13 +216,13 @@ Restart game button | Click button to restart game | This should select a new ra
 
 ### Content
 
-All content writen on this website is all done by me.
+All content written on this website is all done by me. Any graphics have been done by myself.
 
-Any graphics have been done by myself, if not they're credited in the next section of this doc.
+I have credited anything I have used in the next section(s) of this document.
 
 ### Media
 
-| Assets | Creator | Source
+| Assets | Creator | Source |
 |---|---|---|
 | favicon.ico | Created by me | Created using 'Photopea'
 | GTC-logo-two.png | Created by me | Created using 'Photopea'
@@ -217,3 +231,9 @@ Any graphics have been done by myself, if not they're credited in the next secti
 | reaction-go.png | Free to use | www.magnific.com (Lincense: Free)
 | unlock.png | Free to use | www.magnific.com (Lincense: Free)
 | The_World_map.png | Free to use | https://commons.wikimedia.org/wiki/File:The_World_map.png
+
+### References
+
+| Implemented | Source |
+| --- | --- |
+| Used for checking if text input != a-z, A-Z | [Link](https://www.xjavascript.com/blog/regex-with-space-and-letters-only/#building-the-regex-step-by-step) |

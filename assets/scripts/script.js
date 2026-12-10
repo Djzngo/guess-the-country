@@ -3,28 +3,28 @@ const API_URL =
 const API_KEY = "Bearer rc_live_79b6961d3d694fd19986cb45e54a3983";
 
 let game = {
-  guesses: 0,
   country: [],
-  region: [],
   currency: [],
-  longitude: [],
+  guesses: 0,
   latitude: [],
+  longitude: [],
+  region: [],
 };
 
 let answers = {
   country: "",
-  region: "",
   currency: "",
-  longitude: "",
   latitude: "",
+  longitude: "",
+  region: "",
 };
 
 let comparison = {
   country: "",
-  region: "",
   currency: "",
-  longitude: "",
   latitude: "",
+  longitude: "",
+  region: "",
 };
 
 // Hides reaction elements on load
@@ -41,9 +41,11 @@ $("#btnRestart").on("click", function () {
   game.guesses = 0;
 
   // Empties all data in answer object
-  Object.keys(answers).forEach((i) => {
-    answers[i] = null;
-  });
+  Object.keys(answers).forEach(freshGame);
+
+  function freshGame(item) {
+    item = [];
+  }
 
   selectCountry();
 
@@ -75,8 +77,10 @@ $("#btnSubmit").on("click", function () {
   // checks for empty input in text field
   if (guess === "") {
     alert("Empty input.");
-  } else if (regex.test(guess) == false) {
+  } else if (regex.test(guess) === false) {
     alert("Integer value has been entered.");
+    //Reset text input for UX
+    $("#txtGuess").val("");
   }
   //   Test to see if the country entered exist in the game.country array
   else if (game.country.includes(guess.toUpperCase())) {
@@ -107,6 +111,9 @@ $("#btnSubmit").on("click", function () {
       $("#reactionWrong").fadeIn("slow", function () {
         $("#reactionWrong").fadeOut("fast");
       });
+
+      //Reset text input for UX
+      $("#txtGuess").val("");
     }
 
     if (game.guesses === 10) {
@@ -128,6 +135,8 @@ $("#btnSubmit").on("click", function () {
     }
   } else {
     alert("Country is not listed");
+    //Reset text input for UX
+    $("#txtGuess").val("");
   }
 });
 
@@ -161,7 +170,9 @@ async function getRequest() {
   if (response.ok) {
     generateCountry(data);
     selectCountry();
-    // Hides & disables start button on click to prevent multiple GET requests being made. Enables btnNew, btnSubmit, and input field.
+    // Hides & disables start button.
+    // Prevents multiple GET requests being made.
+    //Enables btnNew, btnSubmit, and input field.
     $("#btnStart")
       .prop("disabled", true)
       .hide("fast", function () {
@@ -175,9 +186,12 @@ async function getRequest() {
 // Initialises game start.
 function startGame() {
   // Runs through each key in object and sets their values to an empty array
-  Object.keys(game).forEach((i) => {
-    game[i] = [];
-  });
+  Object.keys(game).forEach(freshGame);
+
+  function freshGame(item) {
+    item = [];
+  }
+
   // Set game guesses value to 0, and answer to null
   game.guesses = 0;
   game.answer = null;
@@ -186,7 +200,8 @@ function startGame() {
   getRequest();
 }
 
-// Selects a random country from game.country array to be placed in answers.country
+// Selects a random country from game.country
+// Placed in answers.country
 function selectCountry() {
   let rndNum = Math.floor(Math.random() * 53);
 
@@ -214,7 +229,7 @@ function generateCountry(data) {
     latitude.push(array.data.objects[i].coordinates.lat);
 
     // If coutry does not have currency listed push 'N/A' in its place
-    if (array.data.objects[i].currencies[0] == undefined) {
+    if (array.data.objects[i].currencies[0] === undefined) {
       currency.push("N/A");
     } else {
       currency.push(array.data.objects[i].currencies[0].code);
@@ -222,28 +237,34 @@ function generateCountry(data) {
   }
 }
 
-// Compares user guess to answer, and stores the values of the guessed country in comparison object.
+// Compares user's guess to answer.
+//  Stores the values of the guessed country in comparison object.
 function compareGuess() {
   // Converts user input to uppercase for comparison
   let x = $("#txtGuess").val().toUpperCase();
 
-  //Loops through game.country array. Once match is found with user input take index of match, and use that to define the other values in comparison object.
-  game.country.forEach((i) => {
-    let y = game.country.indexOf(i);
+  //Loops through game.country array.
+  //Once match is found with user input take index of the match.
+  // Use that to define the other values in comparison object.
+  game.country.forEach(checker);
 
-    if (x === i.toUpperCase()) {
+  function checker(item) {
+    let y = game.country.indexOf(item);
+
+    if (x === item.toUpperCase()) {
       comparison.country = game.country[y];
       comparison.region = game.region[y];
       comparison.currency = game.currency[y];
       comparison.longitude = game.longitude[y];
       comparison.latitude = game.latitude[y];
     }
-  });
+  }
 
   lngLatDiff();
 }
 
-// Calculates the difference between the guessed country and the answer, and displays it in the DOM.
+// Calculates the difference between the guessed country and the answer
+// Displays it in the DOM.
 function lngLatDiff() {
   let a = comparison.longitude - answers.longitude;
   let b = comparison.latitude - answers.latitude;
