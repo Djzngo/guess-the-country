@@ -177,6 +177,12 @@ This is one of the fundamentals when is come to UX design in web applications. T
 
 [Example Image](assets/readme/accessability-examples.png)
 
+| WAVE Validation | Link |
+| --- | --- |
+| Index | [Link](assets/readme/index-accessibility-validator.png) |
+| How to Play | [Link](assets/readme/howtoplay-accessibility-validator.png) |
+| Game | [Link](assets/readme/game-accessibility-validator.png) |
+
 ### Manual Testing
 
 | Feature | Test | Expected | Actual | Result |
